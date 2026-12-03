@@ -743,7 +743,7 @@
         grossRevenue: 0, salesTax: 0, cmv: 0, payroll: 0, payrollCharges: 0,
         rent: 0, utilities: 0, marketing: 0, maintenance: 0, wasteCost: 0,
         depreciation: 0, interest: 0, profitTax: 0, municipalTax: 0, otherExpenses: 0,
-        customersServed: 0, lostCustomers: 0,
+        customersServed: 0, lostCustomers: 0, franchiseFees: 0,
       };
     }
 
@@ -1415,7 +1415,7 @@
         const grossMarginPct = netRevenue > 0 ? grossProfit / netRevenue : 0;
         const opex = d.payroll + d.payrollCharges + d.rent + d.utilities + d.marketing + d.maintenance + d.wasteCost + (d.municipalTax || 0) + d.otherExpenses;
         const ebitda = grossProfit - opex;
-        const lair = ebitda - d.depreciation - d.interest;
+        const lair = ebitda + (d.franchiseFees || 0) - d.depreciation - d.interest;
         const netProfit = lair - (d.profitTax || 0);
         const avgTicket = d.customersServed > 0 ? d.grossRevenue / d.customersServed : 0;
         return { netRevenue, grossProfit, grossMarginPct, opex, ebitda, lair, netProfit, avgTicket };
@@ -4103,7 +4103,7 @@
           const br = getBrandById(app.brandId);
           State.finance.cash += f4.franchiseFee;
           State.finance.dfc.operating += f4.franchiseFee;
-          State.finance.monthDRE.grossRevenue += f4.franchiseFee;
+          State.finance.monthDRE.franchiseFees = (State.finance.monthDRE.franchiseFees || 0) + f4.franchiseFee;
           br.awareness = Math.min(100, br.awareness + 4);
           f4.franchises.push({ id: uid('fr'), brandId: br.id, brandName: br.name, city: app.city, franchisee: app.franchisee, monthlyRevEst: app.monthlyRevEst, qualityScore: 86, openedDay: State.clock.totalDays });
           EconomyEngine.log(`[Franquias] Nova franquia aprovada em ${app.city} (${br.name}): +${fmtBRL(f4.franchiseFee)} taxa inicial!`, 'success');
@@ -5425,6 +5425,7 @@
           { label: '(-) Marketing, Manutenção & Outros', val: -(dre.marketing + dre.maintenance + dre.otherExpenses), cls: 'text-slate-300' },
           { label: '(-) Perdas & Desperdício de Estoque', val: -dre.wasteCost, cls: 'text-rose-300' },
           { label: '(=) EBITDA', val: m.ebitda, bold: true, cls: m.ebitda >= 0 ? 'text-emerald-400' : 'text-rose-400' },
+          { label: '(+) Taxas de Franquia (não recorrente)', val: (dre.franchiseFees || 0), cls: 'text-sky-300' },
           { label: '(-) Taxas Municipais & Alvarás', val: -(dre.municipalTax || 0), cls: 'text-slate-400' },
           { label: '(-) Depreciação & Juros Bancários', val: -(dre.depreciation + dre.interest), cls: 'text-slate-400' },
           { label: `(-) IRPJ / CSLL sobre Lucro (${(Calc.getTaxRates().profitRate * 100).toFixed(1)}%)`, val: -(dre.profitTax || 0), cls: 'text-rose-300' },
