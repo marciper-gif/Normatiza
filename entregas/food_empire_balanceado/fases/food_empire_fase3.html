@@ -348,12 +348,14 @@
        MODULE 1: ENGINE CONFIG (Catálogos Fase 1 + Expansão Fase 2)
        ========================================================================= */
     const EngineConfig = {
-      VERSION: '3.0.0-fase3',
+      VERSION: '3.1.0-fase3-balanceado',
       STORAGE_PREFIX: 'food_empire_v3_',
       LEGACY_V2_PREFIX: 'food_empire_v2_',
       LEGACY_PREFIX: 'food_empire_v1_',
       TAX_RATE_SALES: 0.065,
-      PAYROLL_CHARGES: 0.38,
+      PAYROLL_CHARGES: 0.72,
+      OVERHEAD_PCT: 0.07,
+      CAPACITY_FACTOR: 0.14,
       DEPRECIATION_MONTHLY: 0.012,
       HQ_UPGRADE_COST: 45000,
       OVERDRAFT_LIMIT: -40000,
@@ -447,29 +449,29 @@
 
       LOCATIONS: [
         // Cidade Matriz
-        { id: 'bairro', cityId: 'matriz', name: 'Bairro Residencial', rent: 4200, setupCost: 38000, buyPrice: 145000, areaM2: 75, baseSeats: 36, footTraffic: 1.0, priceTolerance: 0.96, utilitiesBase: 1450, imageKey: 'restaurant', desc: 'Aluguel acessível, público fiel nos jantares e fins de semana.' },
-        { id: 'centro', cityId: 'matriz', name: 'Centro Comercial', rent: 7400, setupCost: 52000, buyPrice: 215000, areaM2: 110, baseSeats: 52, footTraffic: 1.38, priceTolerance: 1.04, utilitiesBase: 2200, imageKey: 'restaurant', desc: 'Pico intenso no almoço corporativo; exige cozinha ágil.' },
-        { id: 'polo', cityId: 'matriz', name: 'Polo Gastronômico', rent: 10800, setupCost: 68000, buyPrice: 295000, areaM2: 130, baseSeats: 62, footTraffic: 1.55, priceTolerance: 1.18, utilitiesBase: 2800, imageKey: 'flagship', desc: 'Ticket alto e visibilidade máxima, mas exige padrão superior.' },
-        { id: 'shopping_m', cityId: 'matriz', name: 'Shopping Regional', rent: 13500, setupCost: 78000, buyPrice: 340000, areaM2: 145, baseSeats: 74, footTraffic: 1.78, priceTolerance: 1.12, utilitiesBase: 3200, imageKey: 'flagship', desc: 'Fluxo constante 7 dias por semana; ideal para escalar faturamento.' },
+        { id: 'bairro', cityId: 'matriz', name: 'Bairro Residencial', rent: 11750, setupCost: 38000, buyPrice: 145000, areaM2: 75, baseSeats: 36, footTraffic: 1.0, priceTolerance: 0.96, utilitiesBase: 3200, imageKey: 'restaurant', desc: 'Aluguel acessível, público fiel nos jantares e fins de semana.' },
+        { id: 'centro', cityId: 'matriz', name: 'Centro Comercial', rent: 20700, setupCost: 52000, buyPrice: 215000, areaM2: 110, baseSeats: 52, footTraffic: 1.38, priceTolerance: 1.04, utilitiesBase: 4850, imageKey: 'restaurant', desc: 'Pico intenso no almoço corporativo; exige cozinha ágil.' },
+        { id: 'polo', cityId: 'matriz', name: 'Polo Gastronômico', rent: 30250, setupCost: 68000, buyPrice: 295000, areaM2: 130, baseSeats: 62, footTraffic: 1.55, priceTolerance: 1.18, utilitiesBase: 6150, imageKey: 'flagship', desc: 'Ticket alto e visibilidade máxima, mas exige padrão superior.' },
+        { id: 'shopping_m', cityId: 'matriz', name: 'Shopping Regional', rent: 37800, setupCost: 78000, buyPrice: 340000, areaM2: 145, baseSeats: 74, footTraffic: 1.78, priceTolerance: 1.12, utilitiesBase: 7050, imageKey: 'flagship', desc: 'Fluxo constante 7 dias por semana; ideal para escalar faturamento.' },
         // Metrópole do Sul
-        { id: 'financeiro', cityId: 'metropole', name: 'Distrito Financeiro', rent: 15800, setupCost: 85000, buyPrice: 390000, areaM2: 150, baseSeats: 76, footTraffic: 1.85, priceTolerance: 1.28, utilitiesBase: 3600, imageKey: 'flagship', desc: 'Executivos de alta renda; excelente para Bistrô, Executivo e Saudável.' },
-        { id: 'orla', cityId: 'metropole', name: 'Avenida & Orla Gourmet', rent: 14200, setupCost: 76000, buyPrice: 355000, areaM2: 140, baseSeats: 68, footTraffic: 1.72, priceTolerance: 1.24, utilitiesBase: 3100, imageKey: 'flagship', desc: 'Movimento forte à noite e fins de semana com alto apelo de marca.' },
+        { id: 'financeiro', cityId: 'metropole', name: 'Distrito Financeiro', rent: 44250, setupCost: 85000, buyPrice: 390000, areaM2: 150, baseSeats: 76, footTraffic: 1.85, priceTolerance: 1.28, utilitiesBase: 7900, imageKey: 'flagship', desc: 'Executivos de alta renda; excelente para Bistrô, Executivo e Saudável.' },
+        { id: 'orla', cityId: 'metropole', name: 'Avenida & Orla Gourmet', rent: 39750, setupCost: 76000, buyPrice: 355000, areaM2: 140, baseSeats: 68, footTraffic: 1.72, priceTolerance: 1.24, utilitiesBase: 6800, imageKey: 'flagship', desc: 'Movimento forte à noite e fins de semana com alto apelo de marca.' },
         // Vale Universitário
-        { id: 'campus', cityId: 'universitaria', name: 'Boulevard do Campus', rent: 5400, setupCost: 42000, buyPrice: 165000, areaM2: 95, baseSeats: 48, footTraffic: 1.48, priceTolerance: 0.92, utilitiesBase: 1750, imageKey: 'restaurant', desc: 'Fluxo jovem intenso; ótimo para Hamburgueria, Pizzaria e Cafeteria.' },
-        { id: 'praca_u', cityId: 'universitaria', name: 'Praça Central do Vale', rent: 6800, setupCost: 48000, buyPrice: 195000, areaM2: 115, baseSeats: 56, footTraffic: 1.35, priceTolerance: 1.00, utilitiesBase: 2050, imageKey: 'restaurant', desc: 'Ponto equilibrado para famílias, professores e estudantes.' },
+        { id: 'campus', cityId: 'universitaria', name: 'Boulevard do Campus', rent: 15100, setupCost: 42000, buyPrice: 165000, areaM2: 95, baseSeats: 48, footTraffic: 1.48, priceTolerance: 0.92, utilitiesBase: 3850, imageKey: 'restaurant', desc: 'Fluxo jovem intenso; ótimo para Hamburgueria, Pizzaria e Cafeteria.' },
+        { id: 'praca_u', cityId: 'universitaria', name: 'Praça Central do Vale', rent: 19050, setupCost: 48000, buyPrice: 195000, areaM2: 115, baseSeats: 56, footTraffic: 1.35, priceTolerance: 1.00, utilitiesBase: 4500, imageKey: 'restaurant', desc: 'Ponto equilibrado para famílias, professores e estudantes.' },
       ],
 
       INGREDIENTS: [
-        { id: 'carne', name: 'Carnes Bovinas', unit: 'kg', basePrice: 44.0, spoilageDaily: 0.06, category: 'Proteínas', abcClass: 'A', maxCapacity: 180 },
-        { id: 'frango', name: 'Peito de Frango', unit: 'kg', basePrice: 21.5, spoilageDaily: 0.07, category: 'Proteínas', abcClass: 'A', maxCapacity: 180 },
-        { id: 'peixe', name: 'Filé de Peixe', unit: 'kg', basePrice: 52.0, spoilageDaily: 0.09, category: 'Proteínas', abcClass: 'A', maxCapacity: 120 },
-        { id: 'bebidas', name: 'Bebidas & Cafés', unit: 'un', basePrice: 4.5, spoilageDaily: 0.005, category: 'Bebidas', abcClass: 'A', maxCapacity: 700 },
-        { id: 'paes', name: 'Pães & Massas Frescas', unit: 'un', basePrice: 3.2, spoilageDaily: 0.10, category: 'Padaria', abcClass: 'B', maxCapacity: 360 },
-        { id: 'laticinios', name: 'Laticínios & Queijos', unit: 'kg', basePrice: 36.0, spoilageDaily: 0.06, category: 'Frios', abcClass: 'B', maxCapacity: 150 },
-        { id: 'vegetais', name: 'Vegetais & Hortifruti', unit: 'kg', basePrice: 12.0, spoilageDaily: 0.11, category: 'Hortifruti', abcClass: 'B', maxCapacity: 220 },
-        { id: 'graos', name: 'Grãos & Massas', unit: 'kg', basePrice: 10.5, spoilageDaily: 0.01, category: 'Secos', abcClass: 'B', maxCapacity: 240 },
+        { id: 'carne', name: 'Carnes Bovinas', unit: 'kg', basePrice: 48.4, spoilageDaily: 0.06, category: 'Proteínas', abcClass: 'A', maxCapacity: 180 },
+        { id: 'frango', name: 'Peito de Frango', unit: 'kg', basePrice: 23.65, spoilageDaily: 0.07, category: 'Proteínas', abcClass: 'A', maxCapacity: 180 },
+        { id: 'peixe', name: 'Filé de Peixe', unit: 'kg', basePrice: 57.2, spoilageDaily: 0.09, category: 'Proteínas', abcClass: 'A', maxCapacity: 120 },
+        { id: 'bebidas', name: 'Bebidas & Cafés', unit: 'un', basePrice: 4.95, spoilageDaily: 0.005, category: 'Bebidas', abcClass: 'A', maxCapacity: 700 },
+        { id: 'paes', name: 'Pães & Massas Frescas', unit: 'un', basePrice: 3.52, spoilageDaily: 0.10, category: 'Padaria', abcClass: 'B', maxCapacity: 360 },
+        { id: 'laticinios', name: 'Laticínios & Queijos', unit: 'kg', basePrice: 39.6, spoilageDaily: 0.06, category: 'Frios', abcClass: 'B', maxCapacity: 150 },
+        { id: 'vegetais', name: 'Vegetais & Hortifruti', unit: 'kg', basePrice: 13.2, spoilageDaily: 0.11, category: 'Hortifruti', abcClass: 'B', maxCapacity: 220 },
+        { id: 'graos', name: 'Grãos & Massas', unit: 'kg', basePrice: 11.55, spoilageDaily: 0.01, category: 'Secos', abcClass: 'B', maxCapacity: 240 },
         { id: 'oleos', name: 'Óleos & Temperos', unit: 'L', basePrice: 16.0, spoilageDaily: 0.01, category: 'Secos', abcClass: 'C', maxCapacity: 120 },
-        { id: 'embalagens', name: 'Embalagens & Limpeza', unit: 'kit', basePrice: 2.2, spoilageDaily: 0.0, category: 'Operacional', abcClass: 'C', maxCapacity: 700 },
+        { id: 'embalagens', name: 'Embalagens & Limpeza', unit: 'kit', basePrice: 2.42, spoilageDaily: 0.0, category: 'Operacional', abcClass: 'C', maxCapacity: 700 },
       ],
 
       SAFETY_STOCK_MULTIPLIER: {
@@ -498,10 +500,10 @@
       ],
 
       EQUIPMENTS: [
-        { id: 'fogao_ind', name: 'Fogão Industrial 6 Bocas Pro', category: 'Cozinha', cost: 8500, maintMonthly: 180, kitchenCapBonus: 12, speedBonus: 0.14, desc: '+12 pratos/hora e -14% no tempo de preparo.' },
-        { id: 'forno_comb', name: 'Forno Combinado Inteligente', category: 'Cozinha', cost: 16500, maintMonthly: 320, kitchenCapBonus: 20, qualityBonus: 6, desc: '+20 pratos/hora e +6 pts na qualidade dos pratos.' },
+        { id: 'fogao_ind', name: 'Fogão Industrial 6 Bocas Pro', category: 'Cozinha', cost: 8500, maintMonthly: 180, kitchenCapBonus: 12, speedBonus: 0.14, desc: '+1.7 pratos/hora e -14% no tempo de preparo.' },
+        { id: 'forno_comb', name: 'Forno Combinado Inteligente', category: 'Cozinha', cost: 16500, maintMonthly: 320, kitchenCapBonus: 20, qualityBonus: 6, desc: '+2.8 pratos/hora e +6 pts na qualidade dos pratos.' },
         { id: 'camara_fria', name: 'Câmara Fria Modular', category: 'Estoque', cost: 12000, maintMonthly: 260, spoilageReduction: 0.55, desc: 'Reduz perdas por validade/desperdício em 55%.' },
-        { id: 'pdv_pro', name: 'Sistema PDV & KDS Integrado', category: 'Caixa', cost: 5800, maintMonthly: 140, serviceCapBonus: 16, speedBonus: 0.10, desc: 'Elimina erros de comanda e acelera o atendimento em +16 clientes/h.' },
+        { id: 'pdv_pro', name: 'Sistema PDV & KDS Integrado', category: 'Caixa', cost: 5800, maintMonthly: 140, serviceCapBonus: 16, speedBonus: 0.10, desc: 'Elimina erros de comanda e acelera o atendimento em +2.2 clientes/h.' },
         { id: 'reforma_salao', name: 'Reforma & Iluminação Arquitetônica', category: 'Salão', cost: 18000, maintMonthly: 200, seatsBonus: 16, decorBonus: 22, desc: '+16 lugares no salão e +22 pts em ambiente/decoração.' },
         { id: 'higiene_pro', name: 'Central de Exaustão & Higienização', category: 'Sanitário', cost: 7200, maintMonthly: 150, hygieneBonus: 18, desc: '+18 pts de conformidade sanitária e menor risco de multas.' },
       ],
@@ -1230,8 +1232,8 @@
         State.events.activeModifiers.forEach(m => { if (m.kitchenMult) kitchenMult *= m.kitchenMult; });
 
         return {
-          kitchenPerHour: Math.max(4, Math.round(kitchenCap * mgrBoost * supBoost * kitchenMult)),
-          servicePerHour: Math.max(6, Math.round(serviceCap * mgrBoost * supBoost)),
+          kitchenPerHour: Math.max(2, Math.round(kitchenCap * EngineConfig.CAPACITY_FACTOR * mgrBoost * supBoost * kitchenMult)),
+          servicePerHour: Math.max(3, Math.round(serviceCap * EngineConfig.CAPACITY_FACTOR * mgrBoost * supBoost)),
           seats: this.unitSeats(unit),
           speedBonus,
           qualityEqBonus,
@@ -1496,7 +1498,7 @@
         const priceRatio = avgPrice / idealPrice;
         const priceFactor = priceRatio > 1.25 ? Math.max(0.45, 1 - (priceRatio - 1.15) * 0.9) : (priceRatio < 0.85 ? 1.15 : 1.0);
 
-        const rawArrivals = 2.6 * hourCurve * demandMult * repFactor * decorFactor * priceFactor * rand(0.84, 1.16);
+        const rawArrivals = 0.8 * hourCurve * demandMult * repFactor * decorFactor * priceFactor * rand(0.84, 1.16);
         const arrivals = Math.max(0, Math.round(rawArrivals));
 
         const caps = Calc.unitCapacities(unit);
@@ -1552,7 +1554,8 @@
         }
 
         const salesTax = qRev * EngineConfig.TAX_RATE_SALES;
-        State.finance.cash += qRev;
+        const qOver = qRev * (EngineConfig.OVERHEAD_PCT + Math.min(0.03, Math.max(0, State.units.length - 3) * 0.004));
+        State.finance.cash += qRev - qOver;
 
         // Record in unit DRE and consolidated DRE
         [unit.monthDRE, State.finance.monthDRE].forEach(dre => {
@@ -1561,6 +1564,7 @@
           dre.cmv += qCmv;
           dre.customersServed += actualServed;
           dre.lostCustomers += lost;
+          dre.otherExpenses += qOver;
         });
 
         // Weekly executive metrics tracking + Hourly sales tracking

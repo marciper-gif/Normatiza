@@ -18,8 +18,8 @@ Simulador empresarial completo do setor de alimentação em HTML5 autocontido (i
 2. **GitHub + Vercel:** envie os arquivos extraídos para um repositório no GitHub e conecte o repositório à Vercel — `index.html` abre a versão completa automaticamente, e cada fase individual também fica acessível em `/fases/food_empire_fase1.html` até `/fases/food_empire_fase5.html`.
 
 
-## Versão 5.1.0 — Balanceamento Econômico (somente `index.html` e `fases/food_empire_fase5.html`)
+## Balanceamento Econômico (versões 1.1.0 a 5.1.0)
 
-Os arquivos das Fases 1–4 em `fases/` permanecem com a economia original (mais fácil). O balanceamento vale para o jogo completo (`index.html`), inclusive ao iniciar nos modos Fase 1, 3 e 5 dentro dele. Saves antigos continuam carregando: aluguel e utilidades já gravados nas lojas existentes não mudam; encargos, capacidade, custo de insumos, M&A e IPO passam a valer para todos.
+Todos os arquivos (`index.html` e `fases/food_empire_fase1` a `fase5`) usam a mesma economia balanceada. Fases 1 a 4: encargos, capacidade, demanda, aluguel/utilidades, insumos e despesas gerais iguais à Fase 5; na Fase 4 o M&A passou a custar ~5× o resultado anual das lojas adquiridas (R$ 265 mil por loja) e a Joint Venture 4× a receita anual. M&A/IPO detalhados abaixo existem só na Fase 5. Saves antigos continuam carregando: aluguel e utilidades já gravados nas lojas existentes não mudam; encargos, capacidade, custo de insumos, M&A e IPO passam a valer para todos.
 
 Principais mudanças: encargos trabalhistas 38% → 72%; capacidade de produção/atendimento ×0,14 (cobertura de turnos: 77 h/semana de operação contra 44 h/funcionário) com equipamentos escalados junto; demanda-base 2,6 → 0,8; aluguel ×2,8 e utilidades ×2,2 nas novas lojas; custo dos insumos +10%; despesas gerais de 7% da receita (+0,4 p.p. por loja acima de 3, até +3 p.p.); M&A por múltiplo de 4–6× EBITDA anual estimado + valor do imóvel; teto de 9× no múltiplo de valuation; IPO exige 12 meses fechados, 6 lojas, receita média ≥ R$ 1,5 mi/mês e EBITDA recorrente positivo nos últimos 6 meses.

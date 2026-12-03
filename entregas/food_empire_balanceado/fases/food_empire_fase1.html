@@ -314,10 +314,12 @@
        MODULE 1: ENGINE CONFIG (Catálogos, Regras Econômicas & Parâmetros)
        ========================================================================= */
     const EngineConfig = {
-      VERSION: '1.0.0-fase1',
+      VERSION: '1.1.0-fase1-balanceado',
       STORAGE_PREFIX: 'food_empire_v1_',
       TAX_RATE_SALES: 0.065,      // 6.5% Simples Nacional s/ faturamento bruto
-      PAYROLL_CHARGES: 0.38,      // 38% encargos (INSS, FGTS, Férias, 13º)
+      PAYROLL_CHARGES: 0.72,
+      OVERHEAD_PCT: 0.07,
+      CAPACITY_FACTOR: 0.14,      // 38% encargos (INSS, FGTS, Férias, 13º)
       DEPRECIATION_MONTHLY: 0.012,// 1.2% a.m. sobre equipamentos
       OVERDRAFT_LIMIT: -25000,    // Limite crítico antes de insolvência
       OPEN_HOUR: 11,
@@ -360,49 +362,49 @@
         {
           id: 'bairro',
           name: 'Bairro Residencial',
-          rent: 4200,
+          rent: 11750,
           areaM2: 75,
           baseSeats: 36,
           footTraffic: 1.0,
           priceTolerance: 0.96,
-          utilitiesBase: 1450,
+          utilitiesBase: 3200,
           desc: 'Aluguel acessível, público fiel nos jantares e fins de semana.',
         },
         {
           id: 'centro',
           name: 'Centro Comercial',
-          rent: 7400,
+          rent: 20700,
           areaM2: 110,
           baseSeats: 52,
           footTraffic: 1.38,
           priceTolerance: 1.04,
-          utilitiesBase: 2200,
+          utilitiesBase: 4850,
           desc: 'Pico intenso no almoço corporativo; exige cozinha ágil.',
         },
         {
           id: 'polo',
           name: 'Polo Gastronômico',
-          rent: 10800,
+          rent: 30250,
           areaM2: 130,
           baseSeats: 62,
           footTraffic: 1.55,
           priceTolerance: 1.18,
-          utilitiesBase: 2800,
+          utilitiesBase: 6150,
           desc: 'Ticket alto e visibilidade máxima, mas exige padrão superior.',
         },
       ],
 
       INGREDIENTS: [
-        { id: 'carne', name: 'Carnes Bovinas', unit: 'kg', basePrice: 44.0, spoilageDaily: 0.06, category: 'Proteínas' },
-        { id: 'frango', name: 'Peito de Frango', unit: 'kg', basePrice: 21.5, spoilageDaily: 0.07, category: 'Proteínas' },
-        { id: 'peixe', name: 'Filé de Peixe', unit: 'kg', basePrice: 52.0, spoilageDaily: 0.09, category: 'Proteínas' },
-        { id: 'vegetais', name: 'Vegetais & Hortifruti', unit: 'kg', basePrice: 12.0, spoilageDaily: 0.11, category: 'Hortifruti' },
-        { id: 'graos', name: 'Grãos & Massas', unit: 'kg', basePrice: 10.5, spoilageDaily: 0.01, category: 'Secos' },
-        { id: 'paes', name: 'Pães Artesanais', unit: 'un', basePrice: 3.2, spoilageDaily: 0.10, category: 'Padaria' },
-        { id: 'laticinios', name: 'Laticínios & Queijos', unit: 'kg', basePrice: 36.0, spoilageDaily: 0.06, category: 'Frios' },
+        { id: 'carne', name: 'Carnes Bovinas', unit: 'kg', basePrice: 48.4, spoilageDaily: 0.06, category: 'Proteínas' },
+        { id: 'frango', name: 'Peito de Frango', unit: 'kg', basePrice: 23.65, spoilageDaily: 0.07, category: 'Proteínas' },
+        { id: 'peixe', name: 'Filé de Peixe', unit: 'kg', basePrice: 57.2, spoilageDaily: 0.09, category: 'Proteínas' },
+        { id: 'vegetais', name: 'Vegetais & Hortifruti', unit: 'kg', basePrice: 13.2, spoilageDaily: 0.11, category: 'Hortifruti' },
+        { id: 'graos', name: 'Grãos & Massas', unit: 'kg', basePrice: 11.55, spoilageDaily: 0.01, category: 'Secos' },
+        { id: 'paes', name: 'Pães Artesanais', unit: 'un', basePrice: 3.52, spoilageDaily: 0.10, category: 'Padaria' },
+        { id: 'laticinios', name: 'Laticínios & Queijos', unit: 'kg', basePrice: 39.6, spoilageDaily: 0.06, category: 'Frios' },
         { id: 'oleos', name: 'Óleos & Temperos', unit: 'L', basePrice: 16.0, spoilageDaily: 0.01, category: 'Secos' },
-        { id: 'bebidas', name: 'Bebidas & Sucos', unit: 'un', basePrice: 4.5, spoilageDaily: 0.005, category: 'Bebidas' },
-        { id: 'embalagens', name: 'Embalagens & Limpeza', unit: 'kit', basePrice: 2.2, spoilageDaily: 0.0, category: 'Operacional' },
+        { id: 'bebidas', name: 'Bebidas & Sucos', unit: 'un', basePrice: 4.95, spoilageDaily: 0.005, category: 'Bebidas' },
+        { id: 'embalagens', name: 'Embalagens & Limpeza', unit: 'kit', basePrice: 2.42, spoilageDaily: 0.0, category: 'Operacional' },
       ],
 
       SUPPLIERS: [
@@ -465,10 +467,10 @@
       ],
 
       EQUIPMENTS: [
-        { id: 'fogao_ind', name: 'Fogão Industrial 6 Bocas Pro', category: 'Cozinha', cost: 8500, maintMonthly: 180, kitchenCapBonus: 12, speedBonus: 0.14, desc: '+12 pratos/hora e -14% no tempo de preparo.' },
-        { id: 'forno_comb', name: 'Forno Combinado Inteligente', category: 'Cozinha', cost: 16500, maintMonthly: 320, kitchenCapBonus: 20, qualityBonus: 6, desc: '+20 pratos/hora e +6 pts na qualidade dos pratos.' },
+        { id: 'fogao_ind', name: 'Fogão Industrial 6 Bocas Pro', category: 'Cozinha', cost: 8500, maintMonthly: 180, kitchenCapBonus: 12, speedBonus: 0.14, desc: '+1.7 pratos/hora e -14% no tempo de preparo.' },
+        { id: 'forno_comb', name: 'Forno Combinado Inteligente', category: 'Cozinha', cost: 16500, maintMonthly: 320, kitchenCapBonus: 20, qualityBonus: 6, desc: '+2.8 pratos/hora e +6 pts na qualidade dos pratos.' },
         { id: 'camara_fria', name: 'Câmara Fria Modular', category: 'Estoque', cost: 12000, maintMonthly: 260, spoilageReduction: 0.55, desc: 'Reduz perdas por validade/desperdício em 55%.' },
-        { id: 'pdv_pro', name: 'Sistema PDV & KDS Integrado', category: 'Caixa', cost: 5800, maintMonthly: 140, serviceCapBonus: 16, speedBonus: 0.10, desc: 'Elimina erros de comanda e acelera o atendimento em +16 clientes/h.' },
+        { id: 'pdv_pro', name: 'Sistema PDV & KDS Integrado', category: 'Caixa', cost: 5800, maintMonthly: 140, serviceCapBonus: 16, speedBonus: 0.10, desc: 'Elimina erros de comanda e acelera o atendimento em +2.2 clientes/h.' },
         { id: 'reforma_salao', name: 'Reforma & Iluminação Arquitetônica', category: 'Salão', cost: 18000, maintMonthly: 200, seatsBonus: 16, decorBonus: 22, desc: '+16 lugares no salão e +22 pts em ambiente/decoração.' },
         { id: 'higiene_pro', name: 'Central de Exaustão & Higienização', category: 'Sanitário', cost: 7200, maintMonthly: 150, hygieneBonus: 18, desc: '+18 pts de conformidade sanitária e menor risco de multas.' },
       ],
@@ -890,8 +892,8 @@
         State.events.activeModifiers.forEach(m => { if (m.kitchenMult) kitchenMult *= m.kitchenMult; });
 
         return {
-          kitchenPerHour: Math.max(4, Math.round(kitchenCap * mgrBoost * kitchenMult)),
-          servicePerHour: Math.max(6, Math.round(serviceCap * mgrBoost)),
+          kitchenPerHour: Math.max(2, Math.round(kitchenCap * EngineConfig.CAPACITY_FACTOR * mgrBoost * kitchenMult)),
+          servicePerHour: Math.max(3, Math.round(serviceCap * EngineConfig.CAPACITY_FACTOR * mgrBoost)),
           seats: this.totalSeats(),
           speedBonus,
           qualityEqBonus,
@@ -1105,7 +1107,7 @@
         const priceFactor = priceRatio > 1.25 ? Math.max(0.45, 1 - (priceRatio - 1.15) * 0.9) : (priceRatio < 0.85 ? 1.15 : 1.0);
 
         // Expected arrivals in this 15-min block
-        const rawArrivals = 2.6 * hourCurve * demandMult * repFactor * decorFactor * priceFactor * rand(0.82, 1.18);
+        const rawArrivals = 0.8 * hourCurve * demandMult * repFactor * decorFactor * priceFactor * rand(0.82, 1.18);
         const arrivals = Math.max(0, Math.round(rawArrivals));
 
         const caps = Calc.capacities();
@@ -1179,7 +1181,9 @@
 
         // Update financials immediately
         const salesTax = qRev * EngineConfig.TAX_RATE_SALES;
-        State.finance.cash += qRev;
+        const qOver = qRev * EngineConfig.OVERHEAD_PCT;
+        State.finance.cash += qRev - qOver;
+        State.finance.monthDRE.otherExpenses += qOver;
         State.finance.monthDRE.grossRevenue += qRev;
         State.finance.monthDRE.salesTax += salesTax;
         State.finance.monthDRE.cmv += qCmv;
