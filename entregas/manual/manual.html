@@ -1,0 +1,92 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Manual FOOD EMPIRE</title>
+<style>
+@page{size:A4;margin:12mm 13mm}
+*{box-sizing:border-box}body{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:8.6pt;line-height:1.36;color:#1b2333;margin:0}
+h1{font-size:17pt;margin:0;color:#0b1220}.sub{color:#b45309;font-weight:600;font-size:9pt;margin:1px 0 7px}
+h2{font-size:10pt;margin:8px 0 3px;color:#0b1220;border-bottom:1.5px solid #f59e0b;padding-bottom:1.5px}
+p{margin:2px 0}ul{margin:2px 0 2px 14px;padding:0}li{margin:1px 0}
+table{border-collapse:collapse;width:100%;margin:3px 0;font-size:8pt}th,td{border:1px solid #d5dae3;padding:2.5px 5px;text-align:left;vertical-align:top}
+th{background:#fef3c7}.box{border:1px solid #f59e0b;background:#fffbeb;padding:4px 7px;border-radius:4px;margin:4px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.pg{page-break-after:always}.small{font-size:7.6pt;color:#566074}
+code{background:#eef1f6;padding:0 3px;border-radius:2px;font-size:8pt}
+</style></head><body>
+<div class="pg">
+<h1>FOOD EMPIRE — Manual de Mecânica</h1><div class="sub">Do restaurante independente à Holding S.A. · versão 5.5</div>
+
+<h2>1. Objetivo e ritmo do jogo</h2>
+<p>Você gerencia restaurantes e evolui até uma holding com fábricas, centros de distribuição, franquias, aquisições (M&amp;A) e IPO. O tempo corre em pulsos de <b>15 minutos de jogo</b>; a loja abre das <b>11h às 23h</b>. Use pausa, 1x, 2x e 4x. <b>Falência:</b> se o caixa ficar abaixo de <b>−R$ 40.000</b> por 5 dias seguidos, a partida termina. Escolha o modo de início na primeira tela: Fase 1 (R$ 85 mil, uma loja), Fase 2 (R$ 185 mil, loja lucrativa), Fase 3 (R$ 420 mil, fábricas/CD), Fase 4 (R$ 780 mil, franquias) ou Fase 5 (R$ 1,2 mi, holding/IPO).</p>
+
+<h2>2. Como o cliente chega e é atendido (o coração do jogo)</h2>
+<p><b>Demanda</b> (clientes/hora) = curva do horário × reputação × decoração × preço × campanhas × eventos. A curva muda por tipo de negócio e dia (almoço forte no executivo; noite e fim de semana fortes na pizzaria). Preço muito acima do ideal derruba a demanda; abaixo, atrai mais gente com menos margem.</p>
+<p><b>Capacidade efetiva</b> = o <u>menor</u> entre três limites:</p>
+<ul><li><b>Cozinha</b> (pratos/h): cozinheiros, auxiliares e equipamentos. Depende do <i>tempo de preparo</i> do cardápio: pratos rápidos (hambúrguer, café) rendem mais por cozinheiro que pratos lentos (bistrô).</li>
+<li><b>Salão/Caixa</b> (clientes/h): garçons, atendentes, caixas e PDV.</li><li><b>Lugares</b>: cerca de 1,8 cliente/h por lugar.</li></ul>
+<p>Se a demanda passa da capacidade forma-se <b>fila</b>; fila acima de ~22% dos lugares faz o cliente <b>desistir (venda perdida)</b>. Também se perde venda por <b>ruptura de estoque</b> (falta de ingrediente da receita). Gerente (+15%) e Supervisor Regional (+10%) aumentam a produtividade.</p>
+<div class="box"><b>Onde ver o problema:</b> o <b>Painel Executivo</b> mostra o bloco vermelho “Vendas sendo perdidas hoje”. Na aba <b>Operação &amp; Imóvel</b>, o card <b>Diagnóstico de Capacidade vs. Demanda</b> mostra demanda, capacidade, perdas (fila × estoque), receita perdida e as soluções mais baratas.</div>
+
+<h2>3. Como o dinheiro funciona (DRE mensal)</h2>
+<table><tr><th>Item</th><th>Como é calculado</th><th>Referência saudável</th></tr>
+<tr><td>Receita</td><td>Clientes atendidos × (prato + bebida, ~72% pedem)</td><td>—</td></tr>
+<tr><td>Imposto sobre vendas</td><td>6,5% da receita</td><td>fixo</td></tr>
+<tr><td>CMV (custo da comida)</td><td>Ingredientes consumidos × preço de compra</td><td>28% a 35% da receita</td></tr>
+<tr><td>Folha</td><td>Salários + <b>72% de encargos</b></td><td>20% a 30%</td></tr>
+<tr><td>Aluguel e utilidades</td><td>Fixos mensais da unidade (comprar o imóvel zera o aluguel)</td><td>8% a 12%</td></tr>
+<tr><td>Outros</td><td>Marketing, manutenção, desperdício, depreciação (1,2%/mês), overhead da holding (7%)</td><td>10% a 13%</td></tr>
+<tr><td><b>EBITDA</b></td><td>Receita − impostos − CMV − folha − aluguel − outros</td><td><b>10% a 20%</b></td></tr></table>
+<p class="small">Taxa de franquia inicial é receita pontual e fica fora do EBITDA recorrente; o valuation usa o EBITDA dos últimos meses.</p>
+
+<h2>4. Os 6 tipos de negócio</h2>
+<table><tr><th>Tipo</th><th>Perfil</th><th>Atenção</th></tr>
+<tr><td>Bistrô Casual</td><td>Ticket médio-alto, preparo lento</td><td>Cozinha limita primeiro</td></tr>
+<tr><td>Hamburgueria</td><td>Alto giro, preparo rápido, ticket menor</td><td>CMV alto; controle porções</td></tr>
+<tr><td>Executivo</td><td>Almoço corporativo, ticket alto</td><td>Pico concentrado ao meio-dia</td></tr>
+<tr><td>Pizzaria</td><td>Noite/fim de semana, salão grande</td><td>Aluguel e folha pesam</td></tr>
+<tr><td>Cafeteria</td><td>Fluxo contínuo, ticket menor, preparo muito rápido</td><td>Margem depende de volume</td></tr>
+<tr><td>Cozinha Saudável</td><td>Renda média-alta, ticket alto</td><td>Ingredientes frescos estragam rápido</td></tr></table>
+<p class="small">Cada tipo muda o salão (área, lugares, decoração, aluguel) e o estoque: só os ingredientes do cardápio entram no estoque inicial.</p>
+</div>
+
+<div>
+<h2>5. Mapa das abas</h2>
+<table><tr><th>Aba</th><th>Para que serve</th></tr>
+<tr><td>Painel Executivo</td><td>Caixa, EBITDA, valuation, alerta de vendas perdidas, tabela por unidade</td></tr>
+<tr><td>Expansão &amp; Marcas</td><td>Abrir novas unidades (alugar, construir ou comprar) e criar marcas</td></tr>
+<tr><td>Operação &amp; Imóvel</td><td>Diagnóstico de capacidade, vendas por horário, equipamentos e reformas, compra do imóvel</td></tr>
+<tr><td>Cardápio &amp; Margens</td><td>Preços, pratos ativos, promoções e combos; mostra margem de cada prato</td></tr>
+<tr><td>Suprimentos &amp; Rede</td><td>Estoque por ingrediente, fornecedores, compras (manuais, automáticas e centralizadas)</td></tr>
+<tr><td>RH &amp; Diretoria</td><td>Contratar equipe da unidade e executivos corporativos (COO, Supervisor, Comprador, Analista, CEO)</td></tr>
+<tr><td>Fábricas · Logística &amp; CD</td><td>Produzir insumos próprios e distribuir à rede (Fase 3)</td></tr>
+<tr><td>Holding · Franquias/M&amp;A/Global</td><td>Conselho, dividendos, IPO, franquias, aquisições e expansão internacional (Fases 4–5)</td></tr>
+<tr><td>Finanças, Mercado, Sistema</td><td>DRE, bancos e crédito · campanhas e concorrência · saves e nova carreira</td></tr></table>
+
+<div class="cols"><div>
+<h2>6. Estoque e fornecedores</h2>
+<ul><li>Cada prato consome ingredientes da sua receita; sem um deles o prato não sai.</li>
+<li>Ingredientes <b>estragam</b> por dia (peixe ~9%, frango ~7%, carne ~6%, bebidas ~0,5%). Estoque demais vira perda.</li>
+<li><b>Fornecedores:</b> Atacadão (mais barato, prazo 15 dias), Sabor Sul (equilibrado, 30 dias), Premium (qualidade alta, +18%), Express (entrega no mesmo dia, +12%, só à vista).</li>
+<li>Pagamento <b>à vista dá 4% de desconto</b>; a prazo preserva caixa mas gera contas a pagar.</li>
+<li>Compre antes de zerar: regra prática é manter 3 a 4 dias de consumo. Gerente e COO automatizam compras.</li></ul>
+<h2>7. Equipe e equipamentos</h2>
+<ul><li>Cozinheiro ≈ 2,8 pratos/h (salário R$ 2.800); Auxiliar ≈ 1,6 (R$ 1.850); Garçom ≈ 3 clientes/h (R$ 1.950); Caixa ≈ 3,2 (R$ 1.900). Valores base; sobem com motivação e produtividade.</li>
+<li>Equipamentos: Fogão industrial (+2,4 pratos/h), Forno combinado (+4 e +6 qualidade), PDV/KDS (+3,2 clientes/h), Reforma do salão (+16 lugares, +22 decoração), Câmara fria (−55% de perda), Exaustão (+18 higiene).</li>
+<li>Equipamento tem manutenção mensal; folha é custo recorrente. Compare em 12 meses (o card de diagnóstico já faz isso).</li></ul>
+</div><div>
+<h2>8. Evolução por fases</h2>
+<ul><li><b>Fase 1:</b> uma loja. Domine capacidade, estoque e preço.</li>
+<li><b>Fase 2:</b> várias unidades e marcas, diretoria, campanhas.</li>
+<li><b>Fase 3:</b> fábricas e CD: compra de insumo mais barata e margem industrial; exige volume na rede.</li>
+<li><b>Fase 4:</b> franquias (taxa inicial + <b>royalty de 6%</b> do faturamento do franqueado) e aquisições de concorrentes (M&amp;A).</li>
+<li><b>Fase 5:</b> holding S.A.: governança, dividendos, expansão internacional e <b>IPO</b>, que exige requisitos mínimos e histórico mensal de EBITDA.</li></ul>
+<h2>9. Eventos e campanhas</h2>
+<p>Eventos aleatórios (alta da carne, fiscalização, matéria em guia, falha de equipamento) pedem uma escolha com custo e efeito. Campanhas (R$ 1.400 a R$ 11.500) elevam demanda e reputação por 10 a 30 dias: só valem se a capacidade der conta do fluxo extra.</p>
+<h2>10. Receita para uma loja saudável</h2>
+<ol style="margin:2px 0 2px 15px;padding:0"><li>Confira o card de diagnóstico: demanda &gt; capacidade? Contrate onde o gargalo aparece.</li>
+<li>Mantenha estoque para 3 a 4 dias; zere perdas por ruptura.</li>
+<li>Mire CMV ≤ 35%; ajuste preço ou porção dos pratos de pior margem.</li>
+<li>Folha ≤ 30% da receita: contrate só o que o diagnóstico justifica.</li>
+<li>Só abra nova unidade com caixa para ~3 meses de custos fixos.</li>
+<li>Campanha só depois de resolver gargalo.</li></ol>
+<h2>11. Saves e limites</h2>
+<p>O jogo salva no <b>navegador</b> (automático). Para guardar ou enviar uma partida use <b>Sistema → Exportar JSON</b>; para continuar em outro computador, <b>Importar Save</b>. Limpar dados do site apaga os saves locais. Os valores de capacidade são em escala de jogo, não de restaurante real.</p>
+</div></div>
+</div></body></html>
