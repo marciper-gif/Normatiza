@@ -1,7 +1,7 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Manual FOOD EMPIRE</title>
 <style>
-@page{size:A4;margin:12mm 13mm}
-*{box-sizing:border-box}body{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:8.6pt;line-height:1.36;color:#1b2333;margin:0}
+@page{size:A4;margin:10mm 12mm}
+*{box-sizing:border-box}body{font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:7.9pt;line-height:1.28;color:#1b2333;margin:0}
 h1{font-size:17pt;margin:0;color:#0b1220}.sub{color:#b45309;font-weight:600;font-size:9pt;margin:1px 0 7px}
 h2{font-size:10pt;margin:8px 0 3px;color:#0b1220;border-bottom:1.5px solid #f59e0b;padding-bottom:1.5px}
 p{margin:2px 0}ul{margin:2px 0 2px 14px;padding:0}li{margin:1px 0}
@@ -11,7 +11,7 @@ th{background:#fef3c7}.box{border:1px solid #f59e0b;background:#fffbeb;padding:4
 code{background:#eef1f6;padding:0 3px;border-radius:2px;font-size:8pt}
 </style></head><body>
 <div class="pg">
-<h1>FOOD EMPIRE — Manual de Mecânica</h1><div class="sub">Do restaurante independente à Holding S.A. · versão 5.5</div>
+<h1>FOOD EMPIRE — Manual de Mecânica</h1><div class="sub">Do restaurante independente à Holding S.A. · versão 5.7</div>
 
 <h2>1. Objetivo e ritmo do jogo</h2>
 <p>Você gerencia restaurantes e evolui até uma holding com fábricas, centros de distribuição, franquias, aquisições (M&amp;A) e IPO. O tempo corre em pulsos de <b>15 minutos de jogo</b>; a loja abre das <b>11h às 23h</b>. Use pausa, 1x, 2x e 4x. <b>Falência:</b> se o caixa ficar abaixo de <b>−R$ 40.000</b> por 5 dias seguidos, a partida termina. Escolha o modo de início na primeira tela: Fase 1 (R$ 85 mil, uma loja), Fase 2 (R$ 185 mil, loja lucrativa), Fase 3 (R$ 420 mil, fábricas/CD), Fase 4 (R$ 780 mil, franquias) ou Fase 5 (R$ 1,2 mi, holding/IPO).</p>
@@ -49,7 +49,7 @@ code{background:#eef1f6;padding:0 3px;border-radius:2px;font-size:8pt}
 <div>
 <h2>5. Mapa das abas</h2>
 <table><tr><th>Aba</th><th>Para que serve</th></tr>
-<tr><td>Painel Executivo</td><td>Caixa, EBITDA, valuation, alerta de vendas perdidas, tabela por unidade</td></tr>
+<tr><td>Painel Executivo</td><td>Caixa, EBITDA, valuation, alerta de vendas perdidas, tabela por unidade; painel de caixa (compromissos até o fechamento e projeção), alertas de folha e estrutura corporativa, tendências de mercado</td></tr>
 <tr><td>Expansão &amp; Marcas</td><td>Abrir novas unidades (alugar, construir ou comprar) e criar marcas</td></tr>
 <tr><td>Operação &amp; Imóvel</td><td>Diagnóstico de capacidade, vendas por horário, equipamentos e reformas, compra do imóvel</td></tr>
 <tr><td>Cardápio &amp; Margens</td><td>Preços, pratos ativos, promoções e combos; mostra margem de cada prato</td></tr>
@@ -65,7 +65,8 @@ code{background:#eef1f6;padding:0 3px;border-radius:2px;font-size:8pt}
 <li>Ingredientes <b>estragam</b> por dia (peixe ~9%, frango ~7%, carne ~6%, bebidas ~0,5%). Estoque demais vira perda.</li>
 <li><b>Fornecedores:</b> Atacadão (mais barato, prazo 15 dias), Sabor Sul (equilibrado, 30 dias), Premium (qualidade alta, +18%), Express (entrega no mesmo dia, +12%, só à vista).</li>
 <li>Pagamento <b>à vista dá 4% de desconto</b>; a prazo preserva caixa mas gera contas a pagar.</li>
-<li>Compre antes de zerar: regra prática é manter 3 a 4 dias de consumo. Gerente e COO automatizam compras.</li></ul>
+<li>Compre antes de zerar: regra prática é manter 3 a 4 dias de consumo. Gerente e Comprador automatizam compras; o gerente também faz compra de emergência (Express) durante o dia se um item for acabar.</li>
+<li>Atenção: o <b>fechamento do mês paga tudo de uma vez</b> (folha com encargos, aluguel, utilidades, manutenção, imposto de 6,5% e parcelas). O caixa pode cair bruscamente nessa virada.</li></ul>
 <h2>7. Equipe e equipamentos</h2>
 <ul><li>Cozinheiro ≈ 2,8 pratos/h (salário R$ 2.800); Auxiliar ≈ 1,6 (R$ 1.850); Garçom ≈ 3 clientes/h (R$ 1.950); Caixa ≈ 3,2 (R$ 1.900). Valores base; sobem com motivação e produtividade.</li>
 <li>Equipamentos: Fogão industrial (+2,4 pratos/h), Forno combinado (+4 e +6 qualidade), PDV/KDS (+3,2 clientes/h), Reforma do salão (+16 lugares, +22 decoração), Câmara fria (−55% de perda), Exaustão (+18 higiene).</li>
@@ -79,6 +80,10 @@ code{background:#eef1f6;padding:0 3px;border-radius:2px;font-size:8pt}
 <li><b>Fase 5:</b> holding S.A.: governança, dividendos, expansão internacional e <b>IPO</b>, que exige requisitos mínimos e histórico mensal de EBITDA.</li></ul>
 <h2>9. Eventos e campanhas</h2>
 <p>Eventos aleatórios (alta da carne, fiscalização, matéria em guia, falha de equipamento) pedem uma escolha com custo e efeito. Campanhas (R$ 1.400 a R$ 11.500) elevam demanda e reputação por 10 a 30 dias: só valem se a capacidade der conta do fluxo extra.</p>
+<h2>9B. Tendências e lançamento de pratos</h2>
+<p>O mercado muda sozinho: <b>onda vegana, fit/bem-estar, comfort food, gourmetização e custo-benefício</b> sobem, ficam no auge e perdem força (70 a 130 dias). Cardápio alinhado à tendência ganha demanda; sem nenhum prato do perfil, perde um pouco. Prato novo tem <b>interesse de lançamento</b> que decai em algumas semanas. Em Cardápio, o botão de criar prato oferece modelos prontos e mostra o perfil do prato (vegano, fit, premium...). Ingredientes plant-based: Proteína Vegetal e Queijos Vegetais.</p>
+<h2>9C. Reunião semanal do Diretor</h2>
+<p>A cada 7 dias o Diretor Executivo traz pautas que dependem da situação: gerente reincidente, alçada, política de estoque, <b>gargalo de capacidade, engenharia de cardápio, higiene, clima da equipe, folha/gerente duplicado, alerta de caixa e tendências sem prato alinhado</b>. Cada opção tem custo e efeito reais.</p>
 <h2>10. Receita para uma loja saudável</h2>
 <ol style="margin:2px 0 2px 15px;padding:0"><li>Confira o card de diagnóstico: demanda &gt; capacidade? Contrate onde o gargalo aparece.</li>
 <li>Mantenha estoque para 3 a 4 dias; zere perdas por ruptura.</li>
